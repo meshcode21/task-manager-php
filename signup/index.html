@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <title>Sign Up - Personal Task Manager</title>
+</head>
+
+<body>
+    <div class="auth-container">
+        <h2>New User Signup</h2>
+        <form id="signupForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="fullname" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Create password">
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" required placeholder="Repeat password">
+            </div>
+
+            <p id="errorMessage" style="font-size: small; color: red;"></p>
+
+            <button type="submit" class="btn-auth">Create Account</button>
+        </form>
+        <p class="switch-link">Already have an account? <a href="/login/">Login</a></p>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit',
+            async (e) => {
+                e.preventDefault()
+
+                const formData = new FormData(e.target);
+                const errorMessage = document.getElementById('errorMessage');
+
+                const pass = formData.get('password');
+                const conf_pass = formData.get('confirm_password')
+
+
+                if (pass !== conf_pass) {
+                    errorMessage.innerText = "Password and Conform password not match !!!"
+                    return;
+                } else {
+                    errorMessage.innerText = "";
+                }
+
+                const response = await fetch('/api/auth/signup.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!result.success)
+                    errorMessage.innerText = result.message;
+                else{
+                    errorMessage.innerHTML = '';
+                    window.location.replace('/login');
+                }
+
+                console.log(result);
+
+            }
+        )
+    </script>
+</body>
+
+
+</html>

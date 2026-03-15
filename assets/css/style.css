@@ -1,0 +1,251 @@
+:root {
+    --primary-blue: #007bff;
+    --secondary-blue: #b6d9ff;
+    --white: #ffffff;
+    --text-main: #333333;
+    --text-muted: #777777;
+    --border-grey: #e1e4e8;
+    --bg-light: #f4f6f7;
+    --hover-blue: #0056b3;
+    --shadow: 0px 4px 10px -4px rgba(114, 114, 114, 0.53);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.userDisplay {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+
+.userDisplay #fullnameDisplay {
+    font-weight: 600;
+}
+
+.userDisplay #emailDisplay {
+    font-size: small;
+    color: var(--text-main);
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--bg-light);
+    margin: 0;
+    color: var(--text-main);
+}
+
+.dashboard-container {
+    max-width: 1900px;
+    margin: 0 auto;
+    height: 100vh;
+}
+
+.container {
+    margin: 0 auto;
+}
+
+.app-title {
+    font-size: x-large;
+    color: var(--text-main);
+}
+
+.main-header {
+    min-height: 60px;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-controls img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--border-grey);
+}
+
+.dashboard-view {
+    height: calc(100vh - 60px);
+    display: flex;
+
+}
+
+.sidebar-container {
+    background-color: white;
+    min-width: 250px;
+    height: 100%;
+    max-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#categoryListContainer {
+    height: calc(100vh - 230px);
+    overflow: auto;
+}
+
+.sidebar-title {
+    font-size: medium;
+    font-weight: 400;
+}
+
+.main-board {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-board {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* Filter Controls (All, Pending, Completed) */
+.filter-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(0, 1fr);
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background-color: #ddd;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    background-color: var(--secondary-blue);
+
+}
+
+.filter-btn.active {
+    background-color: var(--secondary-blue);
+}
+
+
+
+/* --- Minimalist Task Row Styling (The important part) --- */
+
+.list-minimal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.disabledBtn {
+    opacity: 0.5;
+}
+
+.row-minimal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-grey);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.title-minimal {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.btn-default {
+    padding: 8px 16px;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-default:hover {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.btn-action-minimal {
+    padding: 6px 12px;
+    background-color: transparent;
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-action-minimal:hover {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.btn-primary {
+    padding: 8px 16px;
+    background-color: var(--primary-blue);
+    color: white;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-blue) !important;
+}
+
+.bg-white {
+    background-color: white;
+}
+
+.border-b {
+    border-bottom: 1px solid var(--border-grey);
+}
+
+.border-r {
+    border-right: 1px solid var(--border-grey);
+}
+
+.pad-x {
+    padding: 0 15px;
+}
+
+.pad-y {
+    padding: 15px
+}
+
+.pad-all {
+    padding: 15px;
+}
+
+.active-project {
+    background-color: var(--secondary-blue);
+}

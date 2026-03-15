@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Task Manager</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/model.css">
+    <link rel="stylesheet" href="assets/css/loading.css">
+</head>
+
+<body>
+    <div id="loading" class="loading">
+        <div class="loading-box">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                    <path
+                        d="M7.706 0.290 C 7.484 0.362,7.356 0.490,7.294 0.699 C 7.259 0.816,7.253 1.088,7.253 2.508 C 7.253 4.389,7.251 4.365,7.443 4.557 C 7.700 4.813,8.300 4.813,8.557 4.557 C 8.749 4.365,8.747 4.389,8.747 2.508 C 8.747 0.688,8.744 0.656,8.596 0.480 C 8.472 0.333,8.339 0.284,8.040 0.276 C 7.893 0.272,7.743 0.278,7.706 0.290 M2.753 2.266 C 2.595 2.338,2.362 2.566,2.281 2.728 C 2.197 2.897,2.193 3.085,2.269 3.253 C 2.343 3.418,4.667 5.750,4.850 5.843 C 5.109 5.976,5.375 5.911,5.643 5.649 C 5.907 5.391,5.977 5.111,5.843 4.850 C 5.750 4.667,3.418 2.343,3.253 2.269 C 3.101 2.200,2.901 2.199,2.753 2.266 M12.853 2.282 C 12.730 2.339,12.520 2.536,11.518 3.541 C 10.597 4.464,10.316 4.762,10.271 4.860 C 10.195 5.025,10.196 5.216,10.272 5.378 C 10.342 5.528,10.572 5.764,10.727 5.845 C 10.884 5.927,11.117 5.926,11.280 5.843 C 11.447 5.757,13.757 3.447,13.843 3.280 C 13.926 3.118,13.927 2.884,13.846 2.729 C 13.764 2.572,13.552 2.364,13.392 2.283 C 13.213 2.192,13.048 2.192,12.853 2.282 M0.699 7.292 C 0.404 7.385,0.258 7.620,0.258 7.999 C 0.259 8.386,0.403 8.618,0.698 8.706 C 0.816 8.741,1.079 8.747,2.508 8.747 C 3.997 8.747,4.196 8.742,4.318 8.702 C 4.498 8.644,4.644 8.498,4.702 8.318 C 4.788 8.053,4.745 7.677,4.608 7.491 C 4.578 7.451,4.492 7.384,4.417 7.343 L 4.280 7.267 2.547 7.261 C 1.152 7.257,0.791 7.263,0.699 7.292 M11.745 7.278 C 11.622 7.308,11.452 7.411,11.392 7.492 C 11.255 7.677,11.212 8.053,11.298 8.318 C 11.356 8.498,11.502 8.644,11.682 8.702 C 11.804 8.742,12.003 8.747,13.492 8.747 C 14.921 8.747,15.184 8.741,15.302 8.706 C 15.597 8.618,15.741 8.386,15.742 7.999 C 15.742 7.614,15.595 7.383,15.290 7.291 C 15.187 7.260,14.864 7.254,13.496 7.256 C 12.578 7.258,11.790 7.268,11.745 7.278 M4.853 10.282 C 4.730 10.339,4.520 10.536,3.518 11.541 C 2.597 12.464,2.316 12.762,2.271 12.860 C 2.195 13.025,2.196 13.216,2.272 13.378 C 2.342 13.528,2.572 13.764,2.727 13.845 C 2.884 13.927,3.117 13.926,3.280 13.843 C 3.447 13.757,5.757 11.447,5.843 11.280 C 5.926 11.118,5.927 10.884,5.846 10.729 C 5.764 10.572,5.552 10.364,5.392 10.283 C 5.213 10.192,5.048 10.192,4.853 10.282 M10.753 10.266 C 10.595 10.338,10.362 10.566,10.281 10.728 C 10.197 10.897,10.193 11.085,10.269 11.253 C 10.343 11.418,12.667 13.750,12.850 13.843 C 13.109 13.976,13.375 13.911,13.643 13.649 C 13.907 13.391,13.977 13.111,13.843 12.850 C 13.750 12.667,11.418 10.343,11.253 10.269 C 11.101 10.200,10.901 10.199,10.753 10.266 M7.745 11.277 C 7.620 11.309,7.451 11.412,7.392 11.492 C 7.254 11.678,7.253 11.691,7.253 13.489 C 7.253 14.921,7.259 15.184,7.294 15.302 C 7.382 15.597,7.615 15.741,8.000 15.741 C 8.385 15.741,8.618 15.597,8.706 15.302 C 8.768 15.090,8.767 11.875,8.704 11.690 C 8.644 11.514,8.575 11.430,8.420 11.346 C 8.310 11.286,8.246 11.271,8.057 11.264 C 7.930 11.259,7.790 11.265,7.745 11.277 "
+                        stroke="none" fill-rule="evenodd" fill="#0056b3"></path>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        (async (e) => {
+            const res = await fetch('/api/data/user.php');
+
+            if (res.status == 401) {
+                window.location.replace('/login');
+                return;
+            }
+
+            const user_data = await res.json();
+            document.getElementById('loading').classList.toggle('hidden');
+            document.getElementById('landing-page').classList.toggle('hidden');
+
+            document.getElementById('fullnameDisplay').innerText = user_data.user['fullname'];
+            document.getElementById('emailDisplay').innerText = user_data.user['email'];
+
+            loadCategories();
+            loadTasks();
+        })();
+    </script>
+
+    <main id="landing-page" class="dashboard-container hidden">
+
+        <div class="bg-white border-b">
+            <nav class="container pad-x main-header">
+                <h1 class="app-title">Personal Task Manager</h1>
+                <div class="user-controls">
+                    <div class="userDisplay">
+                        <span id="fullnameDisplay">Full name</span>
+                        <span id="emailDisplay">Email</span>
+                    </div>
+                    <button class="btn-action-minimal" onclick="(
+                        async () => {
+                            const res = await fetch('/api/auth/logout.php');
+                            const result = res.json();
+                            console.log(result);
+                            window.location.reload();
+                        })()">
+                        Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <div class="container dashboard-view">
+            <nav class="sidebar-container border-r pad-all">
+                <div>
+                    <h3 class="sidebar-title title-minimal"> Categories</h3>
+                    <br>
+                    <div class="list-minimal">
+
+                        <div class="row-minimal active-project">
+                            <span class="title-minimal">All Task</span>
+                        </div>
+
+                        <div id="categoryListContainer" class="list-minimal">
+
+                        </div>
+                    </div>
+                </div>
+
+                <button id="addProjectBtn" class="btn-primary" onclick="handleAddCategoryBtn(this)">
+                    <span class="title-minimal">+ New Category</span>
+                </button>
+            </nav>
+
+            <div class="main-board pad-all">
+                <header class="main-board-header">
+                    <h2>All Tasks</h2>
+                    <button class="btn-primary" onclick="toggleAddModal()">
+                        <span class="title-minimal">+ Add Task</span>
+                    </button>
+                </header>
+
+                <div class="task-board">
+                    <nav class="filter-controls">
+                        <button class="filter-btn active" data-filter="all">All Titles</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </nav>
+
+                    <div id="cardsContainer" class="cards-container">
+
+                        <div class="mini-task-card">
+                            <div class="status-pill status-pending">Pending</div>
+
+                            <h3 class="task-title">Finalize Proj</h3>
+                            <p class="task-desc">Draft the initial project scope and timeline for the team review...</p>
+
+                            <div class="card-footer">
+                                <span class="category-tag">Work</span>
+                                <button class="view-details-btn" onclick="toggleViewModal()">View Details</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- popup modal to display task details -->
+    <div id="taskViewModal" class="modal hidden">
+        <div class="modal-content" id="modalContainer">
+            <span class="close-modal" onclick="toggleViewModal()">&times;</span>
+
+            <div id="statusContainer">
+                <span id="viewStatus" class="status-pill status-pending" style="left:15px; right: auto;">Pending</span>
+                <select id="editStatus" class="status-select hidden">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="modal-body">
+                <h2 id="viewTitle">Project Status Update</h2>
+                <input type="text" id="editTitle" class="edit-input hidden" value="Project Status Update">
+
+                <p id="viewDesc">Draft complete, awaiting review...</p>
+                <textarea id="editDesc" class="edit-textarea hidden">Draft complete, awaiting review...</textarea>
+
+                <div class="meta-data">
+                    <small>Created: 15 May 2026, 10:30 AM</small><br>
+                    <small>Updated: 16 May 2026, 02:45 PM</small>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="category-tag">Work</div>
+                <div class="action-btns">
+                    <button id="editBtn" class="btn-edit" onclick="toggleEditMode()">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button id="saveBtn" class="btn-save hidden" onclick="saveChanges()">
+                        <i class="fas fa-check"></i> Save
+                    </button>
+                    <button id="deleteBtn" class="btn-delete" onclick="">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button id="cancelBtn" class="btn-cancel hidden" onclick="toggleEditMode()">
+                        <i class="fas fa-trash"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- adding new task modal -->
+    <div id="taskAddModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleAddModal()">&times;</span>
+
+            <div id="statusContainer">
+                <span class="status-pill status-pending" style="left:15px; right: auto;">pending</span>
+            </div>
+
+            <div class="modal-body">
+                <h2 style="margin-bottom: 15px;">Create New Task</h2>
+
+                <label for="addTitle">Task Title</label>
+                <input type="text" id="addTitle" class="edit-input" placeholder="What needs to be done?"
+                    style="display: block;">
+
+                <label for="addDesc">Description</label>
+                <textarea id="addDesc" class="edit-textarea" placeholder="Add some details..."
+                    style="display: block;"></textarea>
+
+                <label for="selectCategory">Category</label>
+                <select id="selectCategory" class="edit-input" style="display: block; font-size: 1rem;">
+                    
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <div class="action-btns" style="width: 100%; justify-content: flex-end;">
+                    <button class="btn-cancel" onclick="toggleAddModal()">Cancel</button>
+                    <button class="btn-save" onclick="saveNewTask()">
+                        <i class="fas fa-plus"></i> Create Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/modal.js"></script>
+</body>
+
+</html>

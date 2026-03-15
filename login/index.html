@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <title>Login - Personal Task Manager</title>
+</head>
+
+<body>
+    <div class="auth-container">
+        <h2>Secure User Login</h2>
+        <form id="loginForm" method="POST">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="text" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="new-password" required>
+            </div>
+
+            <p id="errorMessage" style="font-size: small; color: red;"></p>
+
+            <button type="submit" class="btn-auth">Login</button>
+        </form>
+        <p class="switch-link">Don't have an account? <a href="/signup/">Sign Up</a></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit',
+            async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(e.target);
+                const errorMessage = document.getElementById('errorMessage');
+
+
+                const response = await fetch('/api/auth/login.php', {
+                    method: 'POST',
+                    body: formData
+                })
+
+                const result = await response.json();
+
+                if (!result.success)
+                    errorMessage.innerText = result.message;
+                else{
+                    errorMessage.innerText = "";
+                    window.location.replace('/');
+                }
+
+                console.log(result);
+
+            }
+        )
+    </script>
+</body>
+
+</html>
