@@ -5,7 +5,7 @@ require_once '../../config/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     try {
-        $query = "SELECT `id`,`category` FROM `task_categories`;";
+        $query = "SELECT `id`,`category` FROM `task_categories` WHERE `user_id` =" . $_SESSION['user_id'];
         $result = mysqli_query($conn, $query);
         $rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
         echo json_encode([
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     try {
         $category_title = $_POST['category_title'];
-        $query = "INSERT INTO `task_categories`(`category`) VALUES ('$category_title')";
+        $query = "INSERT INTO `task_categories`(`user_id`,`category`) VALUES ('" . $_SESSION['user_id'] . "','$category_title')";
 
         if (mysqli_query($conn, $query))
             echo json_encode([

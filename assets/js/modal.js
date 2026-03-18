@@ -1,10 +1,10 @@
 
 const taskViewModal = document.getElementById('taskViewModal');
 
-let editMode = false;
+let isEditModeOpen = false;
 
 function toggleEditMode() {
-    editMode = !editMode;
+    isEditModeOpen = !isEditModeOpen;
     // 1. Get all elements
     const viewElems = ['viewTitle', 'viewDesc', 'viewStatus', 'editBtn', 'deleteBtn'];
     const editElems = ['editTitle', 'editDesc', 'editStatus', 'saveBtn', 'cancelBtn'];
@@ -16,36 +16,89 @@ function toggleEditMode() {
     editElems.forEach(id => document.getElementById(id).classList.toggle('hidden'));
 }
 
-function toggleViewModal() {
+function toggleViewModal(taskId) {
+    const modal = document.getElementById('taskViewModal');
+    if (taskId) {
+        const task = tasksObject.find(t => t.id == taskId);
+
+        if (task) {
+            // Fill View Mode text
+            document.getElementById('viewTitle').innerText = task.title;
+            document.getElementById('viewDesc').innerText = task.description;
+            document.getElementById('viewStatus').innerText = task.status;
+
+            // Fill Edit Mode inputs (so they are ready if user clicks Edit)
+            document.getElementById('editTitle').value = task.title;
+            document.getElementById('editDesc').value = task.description;
+            document.getElementById('editStatus').value = task.status.toLowerCase();
+
+            // Update Meta Data
+            const metaData = modal.querySelector('.meta-data');
+            metaData.innerHTML = `
+                <small>Created: ${task.created_at}</small><br>
+                <small>Updated: ${task.updated_at}</small>
+            `;
+
+            // Update Category Tag
+            modal.querySelector('.category-tag').innerText = task.category;
+
+            // Dynamically change Status Pill color
+            const statusPill = document.getElementById('viewStatus');
+            // Remove existing status classes (like status-pending or status-completed)
+            statusPill.className = 'status-pill';
+            // Add the new status class
+            statusPill.classList.add(`status-${task.status.toLowerCase()}`);
+
+            // Set the ID on the save button or container for the Save function to use
+
+            modal.querySelector('#saveBtn').setAttribute('onclick', `saveChanges(${taskId})`);
+            modal.querySelector('#deleteBtn').setAttribute('onclick', `deleteTask(${taskId})`);
+        }
+    }
+
+
     taskViewModal.classList.toggle('hidden');
-    if (editMode)
-        toggleEditMode()
+    if (isEditModeOpen) {
+        toggleEditMode();
+    }
 }
 
-async function saveChanges() {
-    const taskId = document.getElementById('modalContainer').dataset.taskId;
-    const newTitle = document.getElementById('editTitle').value;
-    const newDesc = document.getElementById('editDesc').value;
-    const newStatus = document.getElementById('editStatus').value;
+async function saveChanges(taskId) {
+    // Get the ID we stored in the modal earlier
+    // const taskId = document.getElementById('taskViewModal').getAttribute('data-current-task-id');
+    const editTitle = document.getElementById('editTitle').value;
+    const editDesc = document.getElementById('editDesc').value;
+    const editStatus = document.getElementById('editStatus').value;
 
-    location.reload();
+    const updateData = {
+        taskId,
+        editTitle: editTitle,
+        editDesc: editDesc,
+        editStatus: editStatus
+    };
 
-    // Send data to PHP via Fetch API
-    // const response = await fetch('api/user/update.php', {
-    //     method: 'POST',
-    //     headers: { 'Content-Type': 'application/json' },
-    //     body: JSON.stringify({
-    //         id: taskId,
-    //         title: newTitle,
-    //         description: newDesc,
-    //         status: newStatus
-    //     })
-    // });
+    try {
+        const response = await fetch('/api/data/tasks.php', {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(updateData)
+        });
 
-    // const result = await response.json();
-    // if (result.status === 'success') {
-    //     location.reload(); // Refresh to show new data
-    // }
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            console.log("Success:", result.message);
+            toggleViewModal(); // Close modal
+            await loadTasksInObject();
+            loadTasksInContainer(tasksObject);
+        } else {
+            alert("Update failed: " + result.message);
+        }
+    } catch (error) {
+        console.error("Error updating task:", error);
+    }
 }
 
 
@@ -90,12 +143,36 @@ async function saveNewTask() {
             const result = await response.json();
             // alert("Task added successfully!");
             toggleAddModal();
-            loadTasks() // Refresh to show the new task in the list
+            await loadTasksInObject();
+            loadTasksInContainer(tasksObject);
         } else {
             alert("Error: " + result.message);
         }
     } catch (error) {
         console.error('Error:', error);
         alert("Something went wrong.");
+    }
+}
+
+async function deleteTask(taskId) {
+    // Built-in Yes/No check
+    if (confirm("Do you really want to remove this task?")) {
+        try {
+            const response = await fetch(`/api/data/tasks.php?id=${taskId}`, {
+                method: 'DELETE'
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                toggleViewModal(); // Close the modal
+                await loadTasksInObject();
+                loadTasksInContainer(tasksObject);
+            } else {
+                alert("Error: " + result.message);
+            }
+        } catch (error) {
+            console.error("Delete failed:", error);
+        }
     }
 }

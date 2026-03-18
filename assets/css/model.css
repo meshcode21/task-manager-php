@@ -198,7 +198,10 @@
 .cards-container {
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     gap: 8px;
+    height: calc(100vh - 190px);
+    overflow: auto;
 }
 
 :root {
@@ -208,9 +211,12 @@
     --text-sub: #666;
     --pending-bg: #fff3cd;
     --pending-text: #856404;
+    --completed-bg: #cdffce;
+    --completed-text: #048506;
 }
 
 .mini-task-card {
+    height: 146px;
     background: var(--card-bg);
     width: 280px;
     /* Small fixed width */
@@ -244,6 +250,10 @@
 .status-pending {
     background: var(--pending-bg);
     color: var(--pending-text);
+}
+.status-completed{
+    background: var(--completed-bg);
+    color: var(--completed-text);
 }
 
 /* Typography */

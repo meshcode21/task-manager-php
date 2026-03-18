@@ -10,17 +10,13 @@ try {
 
     // Check connection
     if (!$conn) {
-        die(json_encode([
-            'success' => false,
-            'statusCode' => 500,
-            'message' => mysqli_connect_errno()
-        ]));
+        throw new Exception(mysqli_connect_errno());
     }
 } catch (Exception $e) {
     header('Content-Type: application/json');
+    http_response_code(500);
     die(json_encode([
         'success' => false,
-        'statusCode' => 500,
         'message' => $e->getMessage()
     ]));
 }

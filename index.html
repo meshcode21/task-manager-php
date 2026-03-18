@@ -42,7 +42,9 @@
             document.getElementById('emailDisplay').innerText = user_data.user['email'];
 
             loadCategories();
-            loadTasks();
+            await loadTasksInObject();
+            currentTasksLoader();
+            loadTasksInContainer(currentTasks);
         })();
     </script>
 
@@ -74,9 +76,9 @@
                 <div>
                     <h3 class="sidebar-title title-minimal"> Categories</h3>
                     <br>
-                    <div class="list-minimal">
+                    <div class="list-minimal" id="allCategoryListContainer">
 
-                        <div class="row-minimal active-project">
+                        <div class="row-minimal active-project" id="allTaskBtn" onclick="handleCategoryClick(this)">
                             <span class="title-minimal">All Task</span>
                         </div>
 
@@ -100,25 +102,13 @@
                 </header>
 
                 <div class="task-board">
-                    <nav class="filter-controls">
-                        <button class="filter-btn active" data-filter="all">All Titles</button>
-                        <button class="filter-btn" data-filter="pending">Pending</button>
-                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    <nav class="filter-controls" id="filterBtn">
+                        <button class="filter-btn active" data_filter="all" onclick="handleStatusClick(this)">All Titles</button>
+                        <button class="filter-btn" data_filter="pending" onclick="handleStatusClick(this)">Pending</button>
+                        <button class="filter-btn" data_filter="completed" onclick="handleStatusClick(this)">Completed</button>
                     </nav>
 
                     <div id="cardsContainer" class="cards-container">
-
-                        <div class="mini-task-card">
-                            <div class="status-pill status-pending">Pending</div>
-
-                            <h3 class="task-title">Finalize Proj</h3>
-                            <p class="task-desc">Draft the initial project scope and timeline for the team review...</p>
-
-                            <div class="card-footer">
-                                <span class="category-tag">Work</span>
-                                <button class="view-details-btn" onclick="toggleViewModal()">View Details</button>
-                            </div>
-                        </div>
 
                     </div>
                 </div>
@@ -159,7 +149,7 @@
                     <button id="editBtn" class="btn-edit" onclick="toggleEditMode()">
                         <i class="fas fa-edit"></i> Edit
                     </button>
-                    <button id="saveBtn" class="btn-save hidden" onclick="saveChanges()">
+                    <button id="saveBtn" class="btn-save hidden" taskId="" onclick="saveChanges()">
                         <i class="fas fa-check"></i> Save
                     </button>
                     <button id="deleteBtn" class="btn-delete" onclick="">
@@ -195,7 +185,7 @@
 
                 <label for="selectCategory">Category</label>
                 <select id="selectCategory" class="edit-input" style="display: block; font-size: 1rem;">
-                    
+
                 </select>
             </div>
 
@@ -212,6 +202,8 @@
 
     <script src="assets/js/main.js"></script>
     <script src="assets/js/modal.js"></script>
+    <script src="assets/js/params.js"></script>
+    <script src="assets/js/urlChangeEvent.js"></script>
 </body>
 
 </html>

@@ -14,14 +14,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (mysqli_query($conn, $query)) {
             echo json_encode([
                 'success' => true,
-                'statusCode' => 200,
                 'message' => "Account Created successfully"
             ]);
         }
     } catch (Exception $e) {
+        http_response_code(500);
         echo json_encode([
             'success' => false,
-            'statusCode'=>500,
             'message' => $e->getMessage(),
         ]);
     } finally {

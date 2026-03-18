@@ -1,10 +1,20 @@
 let categoriesObject = {};
 let tasksObject = {};
+let currentTasks = {};
 
 async function loadCategories() {
+    const params = new URLSearchParams(window.location.search);
+    // to make all task btn visible 
+    const container = document.getElementById('allCategoryListContainer');
+    container.querySelector('.active-project').classList.remove('active-project');
+    // categoryBtn.classList.add('active-project');
+    if (!params.has('category'))
+        document.getElementById('allTaskBtn').classList.add('active-project');
+
+
     // Sub-function to generate the Sidebar HTML
-    function createCategoryItem(item) {
-        return `<div class="row-minimal new">${item.category}</div>`;
+    function createCategoryItem(item, activeClass) {
+        return `<div class="row-minimal ${activeClass}" onclick="handleCategoryClick(this)">${item.category}</div>`;
     }
 
     // Sub-function to generate the Select Option HTML
@@ -22,7 +32,15 @@ async function loadCategories() {
         const selectCategory = document.getElementById('selectCategory');
 
         // Map and Join for the Sidebar list
-        categoryListContainer.innerHTML = categories.map(item => createCategoryItem(item)).join('');
+        categoryListContainer.innerHTML = categories.map(item => {
+            // if (params.has('category')) {
+            if (item.category === params.get('category')) {
+                console.log('active category found...', params.get('category'))
+                return createCategoryItem(item, 'active-project')
+            }
+            else
+                return createCategoryItem(item)
+        }).join('');
 
         // Map and Join for the Select dropdown
         selectCategory.innerHTML = categories.map(item => createCategoryOption(item)).join('');
@@ -42,10 +60,11 @@ async function addNewCategory(categoryTitle) {
         method: "POST",
         body: formData
     });
-
     const result = await res.json();
 
-    return result.success;
+    if (!res.ok) {
+        console.log(result);
+    }
 }
 
 function handleAddCategoryBtn(btn) {
@@ -59,7 +78,7 @@ function handleAddCategoryBtn(btn) {
     btn.classList.toggle('disabledBtn');
     input.addEventListener('change', async (e) => {
         await addNewCategory(e.target.value);
-        loadCategories();
+        await loadCategories();
         btn.classList.toggle('disabledBtn');
         btn.disabled = false;
     })
@@ -73,8 +92,39 @@ function handleAddCategoryBtn(btn) {
 }
 
 
-async function loadTasks() {
-  
+async function loadTasksInObject() {
+
+    try {
+        const res = await fetch('/api/data/tasks.php');
+        const result = await res.json();
+        if (res.ok) {
+            const { tasks } = result;
+            tasksObject = tasks;
+            console.log(tasks);
+        } else {
+            console.log("Error: ", result.message)
+        }
+
+    } catch (error) {
+        console.error("Failed to load tasks:", error);
+    }
+}
+
+function loadTasksInContainer(taskList) {
+    const params = new URLSearchParams(window.location.search);
+    const filterBtnContainer = document.getElementById('filterBtn');
+    filterBtnContainer.querySelector('.active').classList.remove('active');
+    const filterBtns = filterBtnContainer.querySelectorAll('.filter-btn');
+
+    if (!params.has('status'))
+        filterBtns[0].classList.add('active');
+    else {
+        if (params.get('status') === 'pending')
+            filterBtns[1].classList.add('active');
+        else
+            filterBtns[2].classList.add('active');
+    }
+
     function createTaskCard(task) {
         // Standardize status for CSS class (e.g., "Pending" becomes "status-pending")
         const statusClass = `status-${task.status.toLowerCase()}`;
@@ -96,23 +146,32 @@ async function loadTasks() {
     `;
     }
 
-    try {
-        const cardsContainer = document.getElementById('cardsContainer');
-        const res = await fetch('/api/data/tasks.php');
-        const result = await res.json();
-        const { tasks } = result;
-        tasksObject = tasks;
-
-        // Clear container and inject new cards
-        cardsContainer.innerHTML = tasks.map(task => createTaskCard(task)).join('');
-
-    } catch (error) {
-        console.error("Failed to load tasks:", error);
-    }
-
+    const cardsContainer = document.getElementById('cardsContainer');
+    // Clear container and inject new cards
+    cardsContainer.innerHTML = taskList.map(task => createTaskCard(task)).join('');
 
 }
 
-async function addNewTask() {
-    
+async function currentTasksLoader() {
+    const params = new URLSearchParams(window.location.search);
+
+    const category = params.get('category');
+    const status = params.get('status');
+
+    if (category && status) {
+        currentTasks = tasksObject.filter(task =>
+            task.category === category && task.status === status
+        );
+    } else if (category && !status) {
+        currentTasks = tasksObject.filter(task =>
+            task.category === category
+        );
+    } else if (!category && status) {
+        currentTasks = tasksObject.filter(task =>
+            task.status === status
+        );
+    } else {
+        currentTasks = tasksObject;
+    }
+
 }

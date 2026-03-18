@@ -8,7 +8,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     $user = mysqli_fetch_assoc($result);
     echo json_encode([
         'success'=>true,
-        'statusCode'=>200,
         'message' =>'User accessed successfully',
         'user'=> $user
     ]);
