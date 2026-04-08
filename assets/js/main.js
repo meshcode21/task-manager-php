@@ -23,7 +23,7 @@ async function loadCategories() {
     }
 
     try {
-        const res = await fetch('/api/data/categories.php');
+        const res = await fetch('/api/data/categories.php', { method: "GET" });
         const result = await res.json();
         const { categories } = result;
         categoriesObject = categories;

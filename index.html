@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <script src="assets/js/customFetch.js"></script>
+    <script src="assets/js/fetch.js"></script>
     <div id="loading" class="loading">
         <div class="loading-box">
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +28,7 @@
 
     <script>
         (async (e) => {
-            const res = await customFetch('/api/data/user.php');
+            const res = await fetch('/api/data/user.php');
 
             if (res.status == 401) {
                 window.location.replace('/login');
